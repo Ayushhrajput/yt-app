@@ -74,10 +74,12 @@ function EditUserInfo(props) {
 
     return (
         <div className='min-h-screen w-full px-4'>
-            <div className='flex flex-col items-center gap-y-10'>
-                <h1 className='w-full text-2xl font-bold'>
+            <div className='flex flex-col items-center '>
+                <h1 className='w-full text-lg font-medium '>
                     Update Your Profile
                 </h1>
+
+                <div className={`fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 ${darkTheme? "border-white/20 bg-black/20" : " "} flex flex-col gap-1 border rounded-xl w-60 max-w-xs px-1 py-1`}>
 
                 <div className={`w-full max-w-sm h-max py-4 flex gap-2 items-center flex-col border-b ${darkTheme? "border-white/10": "border-black/10"}`}>
                     
@@ -114,7 +116,7 @@ function EditUserInfo(props) {
                     <div className='w-full  px-2'>
                         <input 
                             placeholder="FullName"
-                            className='w-full'
+                            className='w-full outline-none'
                             type="text" 
                             onChange={
                                 (e) => {
@@ -128,7 +130,7 @@ function EditUserInfo(props) {
                 
                 <div className='w-full max-w-sm'>
                     <button
-                     className={`w-full h-12  px-8  ${darkTheme? "bg-neutral-800 border-t border-white/10": "bg-white border border-black/10"}  rounded-full cursor-pointer`}
+                     className={`w-full  px-8  ${darkTheme? "  ": "bg-white border border-black/10"} bg-blue-600  rounded-lg cursor-pointer`}
                      onClick={handleSubmit}
                     >
                         {
@@ -141,6 +143,7 @@ function EditUserInfo(props) {
                             )
                         }
                     </button>
+                </div>
                 </div>
             </div>
         </div>

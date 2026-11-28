@@ -30,7 +30,7 @@ function Layout(props) {
         const handleScrollY = () => {
             const currScrollY = window.scrollY
 
-            if(currScrollY > lastScrollY) {
+            if(currScrollY - lastScrollY > 5) {
                 setShowNav(false)
                 setBottomBar(false)
             } else {

@@ -181,36 +181,52 @@ function Profile(props) {
             {
                 toast &&
                 <div 
+                    id='toast'
                     onClick={(e) => {
                         e.stopPropagation()
                     }}
-                    className={`max-w-sm  fixed bottom-0 left-1/2 -translate-x-1/2 animate-[toast_0.4s_ease] ${darkTheme? " bg-black/40  ": "bg-white   border-black/10 border"}  backdrop-blur-2xl    flex flex-col justify-center items-center w-full pt-4 pb-2  px-2  rounded-t-3xl  z-20`}
+                    className={`  fixed left-1/2 md:left-[96%]  top-1/2 md:top-20 md:-translate-x-full  -translate-x-1/2 -translate-y-1/2   animate-[toast_0.6s_cubic-bezier(0.34,1.56,0.64,1)_forwards] ${darkTheme? " bg-black/60 border-white/20 border": "bg-white   border-black/20 border"}  backdrop-blur-2xl    flex flex-col  py-1  px-1   z-20`}
                 >
-                    <div className={`absolute top-2 w-1/6 p-0.5  ${darkTheme? "bg-white": "bg-black/60"}  rounded-full `}></div>
+                    
 
-                    <div className={`flex items-center  justify-center  w-full border-b ${darkTheme? "border-white/10": "border-black/20"}  px-8 py-2 h-12`}>
-                        <label htmlFor='theme' className={`${darkTheme? "": " items-baseline-last "} flex justify-center h-10 w-10`}>
-                            {!darkTheme?
-                                    <span className={`material-symbols-outlined -translate-y-2  transition duration-200`}>light_mode</span>: 
-                                    <span className={`material-symbols-outlined translate-y-2  transition duration-200`}>dark_mode</span>}
-                                    
-                            </label>
-                            <label htmlFor="theme">Change Theme</label>
-                            <input id='theme' className='hidden' type="checkbox" onChange={() => (
-                                !darkTheme?setDarkTheme(true): setDarkTheme(false)
-                            )}/>
+                    <div className={`w-full   flex flex-col gap-1 ${darkTheme? "border-white/10": "border-black/20"} rounded-lg hover:bg-blue-600`}>
+                    
+                        
+
+                        <label 
+                            className='px-2 w-full '
+                            htmlFor="theme"
+                        >
+                            <div>
+                                Change Theme
+                            </div>
+                        </label>
+                        <input id='theme' className='hidden' type="checkbox" onChange={() => (
+                            !darkTheme?setDarkTheme(true): setDarkTheme(false)
+                        )}/>
+                        
+                    <div className='w-full h-0.25 md:hidden bg-white/10'>
+                    </div>
                     </div>
                     <button
                         onClick={handleLogout}
-                        className={`w-full border-b py-2 h-12 ${darkTheme? "border-white/10": "border-black/20"}`}
+                        className={`flex  flex-col gap-1  ${darkTheme? "border-white/10 ": "border-black/20"} hover:bg-blue-600 rounded-lg`}
                     >
+                        <div className='px-2 w-min'>
+
                         Logout
+                        </div>
+                        <div className='w-full h-0.25 md:hidden bg-white/10'>
+                        </div>
                     </button>
                     <button 
                         onClick={handleDeleteAccount}
-                        className="w-full  py-2 h-12 "
+                        className="flex  hover:bg-blue-600 rounded-lg"
                     >
+                        <div className='px-2 '>
+
                         Delete Account
+                        </div>
                     </button>
                 </div>
             }   

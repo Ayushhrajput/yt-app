@@ -310,18 +310,18 @@ function PostVideo(props) {
                                     </div>
                                     
                                 }
-                                <div className='flex-1 flex items-center justify-center w-full '>
+                                <div className=' flex items-center justify-center w-full bg-blue-600 rounded-lg'>
 
                                     <button
-                                        className={` w-max  overflow-hidden  flex items-center justify-center   text-blue-500 border-b cursor-pointer  `} 
+                                        className={`  overflow-hidden  flex items-center justify-center  w-full  cursor-pointer  `} 
                                         type="submit"
                                         
                                         > 
-                                            <div className='relative  h-10 w-15'>
+                                            <div className='relative  h-6 w-15'>
 
-                                            <div className={`absolute py-2 inset-0 ${postStatus? " -translate-y-full ": "translate-y-0"} transition-all duration-100`} >Upload</div> 
+                                            <div className={`absolute  inset-0 ${postStatus? " -translate-y-full ": "translate-y-0"} transition-all duration-100`} >Upload</div> 
 
-                                            <div className={`absolute inset-0 py-2 ${!postStatus? "translate-y-full ": "translate-y-0"} transition-all duration-100`}>Posting</div>
+                                            <div className={`absolute inset-0  ${!postStatus? "translate-y-full ": "translate-y-0"} transition-all duration-100`}>Posting</div>
                                             </div>
                                         
                                     </button>
